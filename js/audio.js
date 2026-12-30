@@ -18,6 +18,9 @@ const AUDIO = (() => {
     journey: { bpm: 88, lead: 'flute', arp: '02132313',
       chords: 'F3,A3,C4/8 C3,E3,G3/8 D3,F3,A3/8 Bb3,D4,F4/8 F3,A3,C4/8 G3,Bb3,D4/8 Bb3,D4,F4/8 C3,E3,G3/8',
       melody: 'A4/3 C5 F5/4 E5/2 G5/2 C5/4 F5/2 A5/2 D5/4 D5/2 F5/2 Bb4/4 A4/2 C5/2 F5/4 G5/3 F5 D5/4 F5/2 D5/2 Bb4/2 D5/2 C5/8' },
+    ancient: { bpm: 66, lead: 'reed', arp: '0--1--2-',
+      chords: 'D3,F3,A3/8 G3,B3,D4/8 D3,F3,A3/8 C3,E3,G3/8 F3,A3,C4/8 C3,E3,G3/8 G3,B3,D4/8 A3,C4,E4/8',
+      melody: 'D5/3 E5 F5/4 G5/2 D5/2 B4/4 A4/3 D5 F5/2 E5/2 C5/6 -/2 A5/3 G5 F5/2 C5/2 E5/4 G5/4 D5/3 C5 B4/2 G4/2 A4/6 -/2' },
     quiz: { bpm: 126, lead: 'harp', arp: '0-2-1-2-',
       chords: 'G3,B3,D4/8 E3,G3,B3/8 C3,E3,G3/8 D3,F#3,A3/8 G3,B3,D4/8 E3,G3,B3/8 C3,E3,G3/8 D3,F#3,A3/8',
       melody: 'G5 - B4 D5 G5 - F#5 - E5 - G4 B4 E5/2 -/2 E5 D5 C5 - E5 - G5 - F#5/2 D5/2 A4/2 -/2 B5 - G5 D5 B5 - A5 - G5 - E5 B4 G5/2 -/2 C5 D5 E5 G5 E5 - C5 - D5/2 F#5/2 D5/2 -/2' },
@@ -114,10 +117,11 @@ const AUDIO = (() => {
     wrong: (at) => run('Eb4 A3', 'reed', at, 0.16, 1),
   };
 
+  let level = 1; // 0..1, diatur slider suara
   function init() {
     ac = new AudioContext();
     out = ac.createGain();
-    out.gain.value = 0.55;
+    out.gain.value = 0.55 * level;
     const limiter = ac.createDynamicsCompressor();
     out.connect(limiter).connect(ac.destination);
     const echo = ac.createDelay(1), damp = ac.createBiquadFilter(), feedback = ac.createGain();
@@ -161,6 +165,7 @@ const AUDIO = (() => {
     themes: Object.keys(THEMES),
     effects: Object.keys(SFX),
     theme(name) { wanted = name; if (on && ac) play(name); },
+    volume(v) { level = v; if (out) out.gain.value = 0.55 * level; },
     sfx(name) { if (on && ac && ac.state === 'running') SFX[name](ac.currentTime + 0.01); },
     // Panggil set(true) dari dalam klik/keydown: browser menolak suara tanpa gestur pengguna.
     set(value) {

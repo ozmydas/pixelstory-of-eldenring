@@ -2,12 +2,11 @@
 const startScreen = $('start');
 
 function fillMenu() {
-  const s = CHAPTERS[chapter].slides[index];
   const begun = chapter > 0 || index > 0 || met.size > 2;
   $('continue').hidden = !begun;
-  $('continue').textContent = UI.resume(s.title);
+  $('continue').textContent = UI.resume($('title').textContent);
   $('restart').textContent = begun ? UI.restart : UI.start;
-  $('start-sound').textContent = $('sound').textContent;
+  $('start-sound').textContent = $('volume-label').textContent;
   return begun;
 }
 
@@ -37,14 +36,18 @@ $('restart').onclick = () => {
   met.clear();
   revealed.clear();
   opened.clear();
+  ending = null;
   chapter = index = 0;
   startScreen.close();
 };
 $('start-sound').onclick = () => {
-  $('sound').click();
-  $('start-sound').textContent = $('sound').textContent;
+  setVolume(volume ? 0 : lastVolume);
+  $('start-sound').textContent = $('volume-label').textContent;
 };
-$('menu').onclick = openMenu;
+$('menu').onclick = () => $('settings').showModal();
+$('home').onclick = () => { $('settings').close(); openMenu(); };
+// Klik di luar kotak (pada latar dialog) menutupnya.
+$('settings').onclick = (e) => { if (e.target === $('settings') && (e.offsetX < 0 || e.offsetY < 0 || e.offsetX > e.target.offsetWidth || e.offsetY > e.target.offsetHeight)) e.target.close(); };
 
 let started = false;
 try { started = sessionStorage.getItem('started') === '1'; } catch { /* penyimpanan diblokir */ }

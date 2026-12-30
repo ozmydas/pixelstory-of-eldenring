@@ -5,8 +5,8 @@
     { id: 'Limgrave', x: 146, y: 128 },
     { id: 'Liurnia', x: 100, y: 94 },
     { id: 'Caelid', x: 228, y: 122 },
-    { id: 'Leyndell', x: 166, y: 66 },
     { id: 'Mt. Gelmir', x: 92, y: 54 },
+    { id: 'Leyndell', x: 166, y: 66 },
     { id: 'Mountaintops', x: 236, y: 42 },
   ];
 
@@ -69,11 +69,11 @@
     [148, 130, 40, 25, ['#28502c', '#3a6c34', '#50883c', '#70a448', '#9cc05c']],
     [98, 98, 42, 34, ['#2c5450', '#3c6c60', '#548470', '#74a080', '#a0bc94']],
     [230, 120, 46, 28, ['#58181e', '#802628', '#a83c30', '#c85c3c', '#e08c54']],
-    [170, 72, 46, 27, ['#806028', '#a07c30', '#c09c40', '#dcbc58', '#f0dc84']],
     [90, 52, 36, 24, ['#3c2828', '#543a34', '#705044', '#906c58', '#b08c70']],
+    [170, 72, 46, 27, ['#806028', '#a07c30', '#c09c40', '#dcbc58', '#f0dc84']],
     [240, 42, 52, 25, ['#7888b0', '#9cacc8', '#c0d0e0', '#e0ecf4', '#ffffff']],
   ];
-  const EXTRA = [[160, 158, 24, 13, 0], [204, 60, 24, 16, 3], [128, 62, 20, 14, 3], [186, 128, 22, 15, 0], [124, 116, 20, 16, 0], [262, 146, 13, 8, 2], [60, 128, 11, 7, 1]];
+  const EXTRA = [[160, 158, 24, 13, 0], [204, 60, 24, 16, 4], [128, 62, 20, 14, 4], [186, 128, 22, 15, 0], [124, 116, 20, 16, 0], [262, 146, 13, 8, 2], [60, 128, 11, 7, 1]];
   const mapLand = layer(() => {
     const W = 320, h = [], who = [];
     for (let y = 0; y < 180; y++) for (let x = 0; x < W; x++) {
@@ -129,7 +129,7 @@
     const GREEN = ['#10281c', '#1c4424', '#30642c', '#50883c', '#80b050'], GOLD = ['#64401c', '#986020', '#c88c2c', '#ecb844', '#ffe080'], DEAD = ['#2c0c18', '#501420', '#7c2428', '#b04834', '#dc7c48'];
     wood(174, 128, 18, 14, 44, 0, GREEN); wood(126, 126, 11, 12, 24, 0, GREEN); wood(160, 156, 14, 7, 18, 0, GREEN);
     wood(70, 104, 9, 20, 34, 1, ['#14302c', '#20483c', '#346850', '#548c68', '#84b088']); wood(120, 100, 6, 12, 14, 1, GREEN);
-    wood(148, 58, 16, 7, 18, 3, GOLD); wood(182, 80, 18, 7, 20, 3, GOLD);
+    wood(148, 58, 16, 7, 18, 4, GOLD); wood(182, 80, 18, 7, 20, 4, GOLD);
     wood(222, 106, 20, 6, 16, 2, DEAD); wood(216, 136, 14, 6, 12, 2, DEAD);
     const PALE = ['#40405c', '#6c6c84', '#9c98a0', '#ccc4b8', '#f4ecd8'];
     add(92, () => castle([[92, 5, 7], [96, 4, 13, 1], [101, 5, 10, 1], [106, 4, 6]], 92, PALE, -1, '#5890d0')); // akademi
@@ -143,7 +143,7 @@
     [[40, 26, 70, 4], [300, 160, 80, 31], [470, 90, 60, 52], [580, 30, 70, 77]].forEach(([x, y, w, s]) => tiled(x, (q) => cloud(q, y, w, c, s, -0.4)));
   }, 640);
 
-  function mapScene({ picked }) {
+  function mapScene({ picked, goal = REGIONS[picked ?? 0] }) { // goal: dipakai peta rute Chapter 5
     mapLand();
     for (let i = 0; i < 46; i++) { // kilau ombak, hanya di laut lepas
       const side = i % 3, x = side === 0 ? noise(i) * 44 : side === 1 ? 286 + noise(i) * 32 : noise(i) * 316, y = side === 2 ? 172 + noise(i + 5) * 7 : noise(i + 5) * 178;
@@ -152,7 +152,6 @@
     glow(192, 46, 22, 0.35 + Math.sin(t / 30) * 0.12, '#e09030');
     glow(92, 19, 10, 0.5 + Math.sin(t / 11) * 0.25, '#ff5820');
 
-    const goal = REGIONS[picked ?? 0];
     const dx = goal.x - hero.x, dy = goal.y - hero.y, d = Math.hypot(dx, dy), walking = d > 1 && !reduced;
     if (walking) { hero.x += dx / d * Math.min(1.2, d); hero.y += dy / d * Math.min(1.2, d); }
     else { hero.x = goal.x; hero.y = goal.y; }
@@ -387,6 +386,6 @@
     { scene: ringScene },
     { scene: whoScene, choices: WHO },
     { scene: returnScene },
-    { scene: quizScene, answers: [1, 0] },
+    { scene: quizScene, answers: [1, 0, 2, 1, 2] },
   ];
 }

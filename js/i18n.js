@@ -11,7 +11,7 @@ function setLang(code) {
     chapter.name = L.chapters[i];
     (chapter.slides || []).forEach((slide, j) => {
       Object.assign(slide, L.content[i].slides[j]);
-      (slide.choices || []).forEach((item) => Object.assign(item, L.content[i].items[item.id]));
+      [...(slide.choices || []), ...(slide.below || [])].forEach((item) => Object.assign(item, L.content[i].items[item.id]));
     });
   });
 }

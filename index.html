@@ -12,9 +12,7 @@
     <header>
       <span id="chapter"></span>
       <span id="counter"></span>
-      <span class="langs" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button></span>
-      <button id="menu" type="button" data-i18n="menu"></button>
-      <button id="sound" type="button"></button>
+      <button id="menu" type="button" data-i18n="menu" aria-haspopup="dialog"></button>
     </header>
     <progress id="progress" max="1" value="0" data-i18n-label="progress"></progress>
 
@@ -29,10 +27,12 @@
       <h1 id="title"></h1>
       <p id="text"></p>
       <div id="extra"></div>
+      <div id="picks"></div>
     </section>
 
     <nav data-i18n-label="slideNav">
       <button id="prev" type="button" data-i18n="prev"></button>
+      <button id="reveal" type="button" data-i18n="reveal" disabled></button>
       <button id="next" type="button" data-i18n="next"></button>
     </nav>
   </main>
@@ -86,13 +86,63 @@
     <span class="langs" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button></span>
   </div>
 </dialog>
+<dialog id="settings" class="box" aria-labelledby="settings-title">
+  <h2 id="settings-title" data-i18n="settings"></h2>
+  <h3 data-i18n="language"></h3>
+  <span class="langs" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button></span>
+  <h3><label for="volume" id="volume-label"></label></h3>
+  <input id="volume" type="range" min="0" max="100" step="5">
+  <h3><label for="textsize" id="textsize-label"></label></h3>
+  <input id="textsize" type="range" min="85" max="140" step="5">
+  <h3 data-i18n="theme"></h3>
+  <div class="row">
+        <button type="button" data-theme-pick="erdtree"><i aria-hidden="true"></i><span data-i18n="theme_erdtree"></span></button>
+        <button type="button" data-theme-pick="moon"><i aria-hidden="true"></i><span data-i18n="theme_moon"></span></button>
+        <button type="button" data-theme-pick="rot"><i aria-hidden="true"></i><span data-i18n="theme_rot"></span></button>
+        <button type="button" data-theme-pick="frenzy"><i aria-hidden="true"></i><span data-i18n="theme_frenzy"></span></button>
+        <button type="button" data-theme-pick="knife"><i aria-hidden="true"></i><span data-i18n="theme_knife"></span></button>
+  </div>
+  <h3 data-i18n="other"></h3>
+  <div class="row">
+    <button id="toc-toggle" class="layout" type="button" data-i18n="tocToggle"></button>
+    <button id="notes-wide" class="layout" type="button" data-i18n="notesWide"></button>
+    <button id="home" type="button" data-i18n="home"></button>
+  </div>
+  <form method="dialog"><button data-i18n="close"></button></form>
+</dialog>
+
 <script src="js/sprites.js"></script>
 <script src="js/draw.js"></script>
 <script src="js/chapters.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/lang/id.js"></script>
 <script src="js/lang/en.js"></script>
+<script src="js/lang/id-01.js"></script>
+<script src="js/lang/en-01.js"></script>
+<script src="js/lang/id-02.js"></script>
+<script src="js/lang/en-02.js"></script>
+<script src="js/lang/id-03.js"></script>
+<script src="js/lang/en-03.js"></script>
+<script src="js/lang/id-04.js"></script>
+<script src="js/lang/en-04.js"></script>
+<script src="js/lang/id-05.js"></script>
+<script src="js/lang/en-05.js"></script>
+<script src="js/lang/id-06.js"></script>
+<script src="js/lang/en-06.js"></script>
+<script src="js/lang/id-07.js"></script>
+<script src="js/lang/en-07.js"></script>
+<script src="js/lang/id-08.js"></script>
+<script src="js/lang/en-08.js"></script>
 <script src="js/chapters/00-kenalan.js"></script>
+<script src="js/chapters/00-bawah-tanah.js"></script>
+<script src="js/chapters/01-sebelum-zaman-emas.js"></script>
+<script src="js/chapters/02-ratu-marika.js"></script>
+<script src="js/chapters/03-malam-pisau-hitam.js"></script>
+<script src="js/chapters/04-the-shattering.js"></script>
+<script src="js/chapters/05-kembalinya-tarnished.js"></script>
+<script src="js/chapters/06-membakar-erdtree.js"></script>
+<script src="js/chapters/07-enam-ending.js"></script>
+<script src="js/chapters/08-shadow-of-the-erdtree.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/menu.js"></script>
